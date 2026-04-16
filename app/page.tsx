@@ -1,5 +1,5 @@
-import { Simulator } from '@/components/simulator/simulator'
+import { PokerApp } from '@/components/poker/poker-app'
 
 export default function HomePage() {
-  return <Simulator />
+  return <PokerApp />
 }

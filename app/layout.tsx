@@ -1,16 +1,11 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: 'AI利益インパクト・シミュレーター | AI Profit Impact Simulator',
-  description: 'AI導入による利益増加を60分以内で概算。経営者が意思決定できる、数字で腹落ちするAI投資ROIシミュレーションツール。',
-  generator: 'v0.app',
+  title: 'Poker Trainer | テキサスホールデム学習ツール',
+  description: 'テキサスホールデムのプリフロップ判断、ハンド比較、ポットオッズ計算を練習できる中級〜上級者向け学習アプリ。',
   icons: {
     icon: [
       {
