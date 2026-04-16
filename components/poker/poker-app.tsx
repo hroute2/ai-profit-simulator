@@ -2,78 +2,56 @@
 
 import { useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { HandRanking } from './hand-ranking'
-import { PreflopTrainer } from './preflop-trainer'
-import { HandQuiz } from './hand-quiz'
-import { PotOddsTrainer } from './pot-odds-trainer'
-import { Spade, BookOpen, Brain, Calculator, Crosshair } from 'lucide-react'
+import { RangeVisualizer } from './range-visualizer'
+import { MediumHandTrainer } from './medium-hand-trainer'
+import { StructureMode } from './structure-mode'
+import { BinaryTrainer } from './binary-trainer'
+import { MentalTracker } from './mental-tracker'
+import { Crosshair, Brain, Eye, Swords, Activity, Spade } from 'lucide-react'
 
 const tabs = [
-  { id: 'preflop', label: 'プリフロップ', icon: Crosshair },
-  { id: 'hand-quiz', label: 'ハンド比較', icon: Brain },
-  { id: 'pot-odds', label: 'ポットオッズ', icon: Calculator },
-  { id: 'ranking', label: 'ランキング', icon: BookOpen },
+  { id: 'range', label: 'レンジ', icon: Crosshair },
+  { id: 'medium', label: '中間', icon: Brain },
+  { id: 'structure', label: '構造', icon: Eye },
+  { id: 'binary', label: '二択', icon: Swords },
+  { id: 'mental', label: '状態', icon: Activity },
 ] as const
 
 type TabId = (typeof tabs)[number]['id']
 
 export function PokerApp() {
-  const [activeTab, setActiveTab] = useState<TabId>('preflop')
+  const [activeTab, setActiveTab] = useState<TabId>('range')
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-primary/10">
-              <Spade className="h-6 w-6 text-primary" />
-            </div>
-            <div>
-              <h1 className="text-xl font-bold text-foreground">
-                Poker Trainer
-              </h1>
-              <p className="text-sm text-muted-foreground hidden md:block">
-                テキサスホールデム学習ツール
-              </p>
-            </div>
+        <div className="container mx-auto px-4 py-3">
+          <div className="flex items-center gap-2">
+            <Spade className="h-5 w-5 text-primary" />
+            <h1 className="text-base font-bold text-foreground">Poker Trainer</h1>
+            <span className="text-xs text-muted-foreground hidden sm:inline">— 思考を矯正する</span>
           </div>
         </div>
       </header>
 
-      {/* Main */}
-      <main className="container mx-auto px-4 py-6">
+      <main className="container mx-auto px-4 py-4">
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as TabId)}>
-          <TabsList className="grid w-full grid-cols-4 mb-6">
+          <TabsList className="grid w-full grid-cols-5 mb-4">
             {tabs.map(({ id, label, icon: Icon }) => (
-              <TabsTrigger key={id} value={id} className="flex items-center gap-1.5 text-xs sm:text-sm">
-                <Icon className="h-4 w-4" />
-                <span className="hidden sm:inline">{label}</span>
+              <TabsTrigger key={id} value={id} className="flex items-center gap-1 text-[11px] sm:text-sm px-1">
+                <Icon className="h-3.5 w-3.5" />
+                <span>{label}</span>
               </TabsTrigger>
             ))}
           </TabsList>
 
-          <TabsContent value="preflop">
-            <PreflopTrainer />
-          </TabsContent>
-          <TabsContent value="hand-quiz">
-            <HandQuiz />
-          </TabsContent>
-          <TabsContent value="pot-odds">
-            <PotOddsTrainer />
-          </TabsContent>
-          <TabsContent value="ranking">
-            <HandRanking />
-          </TabsContent>
+          <TabsContent value="range"><RangeVisualizer /></TabsContent>
+          <TabsContent value="medium"><MediumHandTrainer /></TabsContent>
+          <TabsContent value="structure"><StructureMode /></TabsContent>
+          <TabsContent value="binary"><BinaryTrainer /></TabsContent>
+          <TabsContent value="mental"><MentalTracker /></TabsContent>
         </Tabs>
       </main>
-
-      {/* Footer */}
-      <footer className="border-t border-border py-6 mt-12">
-        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>Poker Trainer - テキサスホールデム学習ツール</p>
-        </div>
-      </footer>
     </div>
   )
 }
