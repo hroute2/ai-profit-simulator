@@ -7,13 +7,15 @@ import { MediumHandTrainer } from './medium-hand-trainer'
 import { StructureMode } from './structure-mode'
 import { BinaryTrainer } from './binary-trainer'
 import { MentalTracker } from './mental-tracker'
-import { Crosshair, Brain, Eye, Swords, Activity, Spade } from 'lucide-react'
+import { PokerChat } from './poker-chat'
+import { Crosshair, Brain, Eye, Swords, Activity, MessageSquare, Spade } from 'lucide-react'
 
 const tabs = [
   { id: 'range', label: 'レンジ', icon: Crosshair },
   { id: 'medium', label: '中間', icon: Brain },
   { id: 'structure', label: '構造', icon: Eye },
   { id: 'binary', label: '二択', icon: Swords },
+  { id: 'chat', label: 'コーチ', icon: MessageSquare },
   { id: 'mental', label: '状態', icon: Activity },
 ] as const
 
@@ -36,7 +38,7 @@ export function PokerApp() {
 
       <main className="container mx-auto px-4 py-4">
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as TabId)}>
-          <TabsList className="grid w-full grid-cols-5 mb-4">
+          <TabsList className="grid w-full grid-cols-6 mb-4">
             {tabs.map(({ id, label, icon: Icon }) => (
               <TabsTrigger key={id} value={id} className="flex items-center gap-1 text-[11px] sm:text-sm px-1">
                 <Icon className="h-3.5 w-3.5" />
@@ -49,6 +51,7 @@ export function PokerApp() {
           <TabsContent value="medium"><MediumHandTrainer /></TabsContent>
           <TabsContent value="structure"><StructureMode /></TabsContent>
           <TabsContent value="binary"><BinaryTrainer /></TabsContent>
+          <TabsContent value="chat"><PokerChat /></TabsContent>
           <TabsContent value="mental"><MentalTracker /></TabsContent>
         </Tabs>
       </main>
